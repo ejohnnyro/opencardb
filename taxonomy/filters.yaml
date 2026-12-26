@@ -1,0 +1,92 @@
+# OpenCarDB part-type taxonomy seed: filters branch (MVP)
+# Own design. Criterion codes stable; units SI; enums closed.
+# required: true = needed for a part to be publishable in that type.
+
+branch:
+  slug: filters
+  names: {en: Filters, ro: Filtre, de: Filter}
+
+shared_criteria:
+  - {code: height_mm, label: Height, type: number, unit: mm}
+  - {code: outer_diameter_mm, label: Outer diameter, type: number, unit: mm}
+  - {code: inner_diameter_mm, label: Inner diameter, type: number, unit: mm}
+  - {code: length_mm, label: Length, type: number, unit: mm}
+  - {code: width_mm, label: Width, type: number, unit: mm}
+  - {code: fitting_position, label: Fitting position, type: enum,
+     values: [engine-bay, underbody, cabin, fuel-tank, gearbox]}
+  - {code: kit, label: Kit, type: boolean}
+
+part_types:
+  - slug: oil-filter
+    names: {en: Oil filter, ro: Filtru de ulei, de: Ölfilter}
+    criteria:
+      - {code: housing_type, label: Housing type, type: enum, required: true,
+         values: [spin-on, cartridge]}
+      - {code: thread, label: Thread, type: text, required: false}  # spin-on only, e.g. M20x1.5
+      - {code: seal_diameter_mm, label: Seal diameter, type: number, unit: mm}
+      - {code: bypass_valve_bar, label: Bypass valve opening pressure, type: number, unit: bar}
+      - {code: anti_drainback_valve, label: Anti-drainback valve, type: boolean}
+      - {code: wrench_size_mm, label: Wrench size, type: number, unit: mm}
+      - {code: height_mm, required: true}
+      - {code: outer_diameter_mm, required: true}
+
+  - slug: air-filter
+    names: {en: Air filter, ro: Filtru de aer, de: Luftfilter}
+    criteria:
+      - {code: shape, label: Shape, type: enum, required: true,
+         values: [panel, round, cylindrical, conical]}
+      - {code: seal_type, label: Seal type, type: enum,
+         values: [foam, rubber, plastic-frame]}
+      - {code: length_mm, required: false}
+      - {code: width_mm, required: false}
+      - {code: height_mm, required: true}
+      - {code: outer_diameter_mm, required: false}
+      - {code: inner_diameter_mm, required: false}
+
+  - slug: cabin-filter
+    names: {en: Cabin filter, ro: Filtru de habitaclu, de: Innenraumfilter}
+    criteria:
+      - {code: media_type, label: Media type, type: enum, required: true,
+         values: [particle, activated-carbon, hepa, biofunctional]}
+      - {code: shape, label: Shape, type: enum, required: true,
+         values: [panel, trapezoidal, round]}
+      - {code: length_mm, required: true}
+      - {code: width_mm, required: true}
+      - {code: height_mm, required: true}
+
+  - slug: fuel-filter
+    names: {en: Fuel filter, ro: Filtru de combustibil, de: Kraftstofffilter}
+    criteria:
+      - {code: connection_type, label: Connection type, type: enum, required: true,
+         values: [thread, quick-connect, hose, cartridge]}
+      - {code: thread, label: Thread, type: text}
+      - {code: water_sensor_port, label: Water sensor port, type: boolean}
+      - {code: heating, label: Fuel heating, type: boolean}
+      - {code: filtration_um, label: Filtration rating, type: number, unit: µm}
+      - {code: height_mm, required: true}
+      - {code: outer_diameter_mm, required: false}
+
+  - slug: transmission-filter
+    names: {en: Transmission filter, ro: Filtru cutie de viteze, de: Getriebeölfilter}
+    criteria:
+      - {code: gasket_included, label: Gasket included, type: boolean}
+      - {code: bolt_count, label: Bolt count, type: number}
+      - {code: length_mm, required: false}
+      - {code: width_mm, required: false}
+      - {code: height_mm, required: false}
+
+  - slug: hydraulic-filter
+    names: {en: Hydraulic filter, ro: Filtru hidraulic, de: Hydraulikfilter}
+    criteria:
+      - {code: thread, label: Thread, type: text}
+      - {code: bypass_valve_bar, label: Bypass valve opening pressure, type: number, unit: bar}
+      - {code: filtration_um, label: Filtration rating, type: number, unit: µm}
+      - {code: height_mm, required: true}
+      - {code: outer_diameter_mm, required: true}
+
+  - slug: coolant-filter
+    names: {en: Coolant filter, ro: Filtru lichid de răcire, de: Kühlmittelfilter}
+    criteria:
+      - {code: thread, label: Thread, type: text}
+      - {code: height_mm, required: false}
+      - {code: outer_diameter_mm, required: false}
