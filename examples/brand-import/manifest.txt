@@ -1,0 +1,6 @@
+format_version: 1
+brand: EXAMPLE-BRAND
+contact: data@example-brand.invalid
+date: 2026-12-26
+declaration: We own this data or have the right to share it, and we license
+  it to OpenCarDB under the contributor terms (ODbL).

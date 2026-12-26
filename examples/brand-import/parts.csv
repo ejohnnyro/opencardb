@@ -1,0 +1,4 @@
+article_number,part_type,ean,status,superseded_by,crit_housing_type,crit_thread,crit_height_mm,crit_outer_diameter_mm,crit_bypass_valve_bar,crit_anti_drainback_valve,crit_media_type,crit_shape,crit_length_mm,crit_width_mm
+EX-1001,oil-filter,,active,,spin-on,M20x1.5,79,76,1.0,true,,,,
+EX-1002,oil-filter,,discontinued,EX-1001,spin-on,M20x1.5,79,76,1.0,true,,,,
+EX-2001,cabin-filter,,active,,,,,,,activated-carbon,panel,262,200

@@ -1,0 +1,4 @@
+article_number,make,model,generation,engine_code,fuel,power_kw,displacement_cc,body_type,year_from,year_to,polarity,position,fitting_notes,qual_brake_system,qual_chassis_from,qual_excludes_option
+EX-1001,Dacia,Logan,Logan II,K9K,diesel,66,1461,saloon,2012,2020,fits,,,
+EX-1001,Dacia,Logan,Logan II,H4B,petrol,66,898,saloon,2012,2020,does_not_fit,,Different thread on petrol version,,
+EX-2001,Dacia,Logan,Logan II,,petrol,,,saloon,2012,2020,fits,cabin,,
