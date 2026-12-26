@@ -1,0 +1,2 @@
+brand,article_number,vehicle_make,vehicle_model,engine_code,year_from,year_to,source_type,confidence,fitting_notes
+EXAMPLE-BRAND,EX-1001,ExampleMake,ExampleModel,EX16D,2015,2020,manufacturer,confirmed,
