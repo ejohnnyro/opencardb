@@ -1,0 +1,111 @@
+openapi: 3.1.0
+info:
+  title: OpenCarDB API
+  version: 1.0.0-draft
+  description: >
+    Open automotive parts fitment data. Confidence, polarity, qualifiers
+    and provenance travel with every assertion. Data is open (dump +
+    self-hosting free); this hosted API is the convenience layer.
+servers:
+  - url: https://api.opencardb.example/v1
+paths:
+  /makes:
+    get:
+      summary: List vehicle makes
+      operationId: listMakes
+      responses:
+        '200': {description: OK}
+  /models/{id}/variants:
+    get:
+      summary: Variants of a model
+      operationId: listVariants
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+  /variants/{id}:
+    get:
+      summary: Variant with particularities (attributes)
+      operationId: getVariant
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+  /variants/{id}/parts:
+    get:
+      summary: Parts fitting a variant, grouped by confidence
+      operationId: partsForVariant
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: part_type, in: query, schema: {type: string}}
+        - {name: min_confidence, in: query, schema: {type: string, enum: [probable, confirmed]}}
+      responses:
+        '200': {description: OK}
+  /parts:
+    get:
+      summary: Lookup parts by normalised article number, EAN, brand/type
+      operationId: lookupParts
+      parameters:
+        - {name: article_number, in: query, schema: {type: string}}
+        - {name: ean, in: query, schema: {type: string}}
+        - {name: brand, in: query, schema: {type: string}}
+        - {name: part_type, in: query, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+  /parts/{id}:
+    get:
+      summary: Part with criteria, OE references, equivalences
+      operationId: getPart
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+  /parts/{id}/fitment:
+    get:
+      summary: Fitment assertions with polarity/confidence/qualifiers
+      operationId: partFitment
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+  /part-types:
+    get:
+      summary: Part-type taxonomy with criteria definitions
+      operationId: listPartTypes
+      responses:
+        '200': {description: OK}
+  /search:
+    get:
+      summary: Free-text search over makes, models, parts
+      operationId: search
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string}}
+      responses:
+        '200': {description: OK}
+components:
+  schemas:
+    FitmentAssertion:
+      type: object
+      required: [part_id, vehicle_variant_id, polarity, confidence, qualifiers]
+      properties:
+        part_id: {type: string}
+        vehicle_variant_id: {type: string}
+        polarity: {type: string, enum: [fits, does_not_fit]}
+        confidence: {type: string, enum: [confirmed, probable, disputed]}
+        position: {type: [string, 'null']}
+        fitting_notes: {type: [string, 'null']}
+        qualifiers:
+          type: array
+          items:
+            type: object
+            required: [code, value]
+            properties:
+              code: {type: string, example: brake_system}
+              value: {type: string, example: EXAMPLE-A}
+        has_conflict: {type: boolean}
+        provenance:
+          type: object
+          properties:
+            source_type: {type: string, enum: [brand_feed, manufacturer_catalogue, public_dataset, shop, workshop, community, derived]}
+            contributor_kind: {type: string, enum: [person, shop, brand, workshop, system]}
+            date: {type: string, format: date}
